@@ -87,21 +87,26 @@ public class GameManager : MonoBehaviour
 
     private void SetPlayersMode()
     {
-        if (!DatosPartida.isMultiplayer && Player2 != null)
+        if (!DatosPartida.isMultiplayer)
         {
-            if (Player2.ContrDesc != null)
-                Player2.ContrDesc.gameObject.SetActive(false);
+            Player1.GetComponent<Visualizacion>().SetLado(Visualizacion.Lado.Izq);
 
-            if (Esqueleto2 != null)
-                Esqueleto2.gameObject.SetActive(false);
+            if (Player2 != null)
+            {
+                if (Player2.ContrDesc != null)
+                    Player2.ContrDesc.gameObject.SetActive(false);
 
-            for (int i = 0; i < ObjsCalibracion2.Length; i++)
-                if (ObjsCalibracion2[i] != null) ObjsCalibracion2[i].SetActive(false);
+                if (Esqueleto2 != null)
+                    Esqueleto2.gameObject.SetActive(false);
 
-            for (int i = 0; i < ObjsTuto2.Length; i++)
-                if (ObjsTuto2[i] != null) ObjsTuto2[i].SetActive(false);
+                for (int i = 0; i < ObjsCalibracion2.Length; i++)
+                    if (ObjsCalibracion2[i] != null) ObjsCalibracion2[i].SetActive(false);
 
-            Player2.gameObject.SetActive(false);
+                for (int i = 0; i < ObjsTuto2.Length; i++)
+                    if (ObjsTuto2[i] != null) ObjsTuto2[i].SetActive(false);
+
+                Player2.gameObject.SetActive(false);
+            }
         }
     }
 
