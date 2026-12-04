@@ -113,7 +113,7 @@ public class BolsaManager : MonoBehaviour
         _spots.Clear();
         _pool = null;
 
-        Resources.UnloadAsset(_bagPrefab);
+        Resources.UnloadUnusedAssets();
         _bagPrefab = null;
     }
 }

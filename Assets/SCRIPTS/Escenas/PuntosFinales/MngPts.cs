@@ -22,9 +22,10 @@ public class MngPts : MonoBehaviour
 	public GameObject Fondo;
 	
 	public float TiempEspReiniciar = 10;
-	
-	
-	public float TiempParpadeo = 0.7f;
+
+    private bool _changingScene = false;
+
+    public float TiempParpadeo = 0.7f;
 	float TempoParpadeo = 0;
 	bool PrimerImaParp = true;
 	
@@ -39,48 +40,46 @@ public class MngPts : MonoBehaviour
 	{		
 		SetGanador();
 	}
-	
-	// Update is called once per frame
-	void Update () 
-	{
-		//PARA JUGAR
-		if(Input.GetKeyDown(KeyCode.KeypadEnter) || 
-		   Input.GetKeyDown(KeyCode.Return) ||
-		   Input.GetKeyDown(KeyCode.Mouse0))
-		{
-			Application.LoadLevel(0);
-		}
-		
-		//REINICIAR
-		if(Input.GetKeyDown(KeyCode.Mouse1) ||
-		   Input.GetKeyDown(KeyCode.Keypad0))
-		{
-			Application.LoadLevel(Application.loadedLevel);
-		}
-		
-		//CIERRA LA APLICACION
-		if(Input.GetKeyDown(KeyCode.Escape))
-		{
-			Application.Quit();
-		}
-		
-		//CALIBRACION DEL KINECT
-		if(Input.GetKeyDown(KeyCode.Backspace))
-		{
-			Application.LoadLevel(3);
-		}		
-		
-		
-		TiempEspReiniciar -= Time.deltaTime;
-		if(TiempEspReiniciar <= 0 )
-		{
-			Application.LoadLevel(0);
-		}
-		
-		
-		
-		
-		if(ActivadoAnims)
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (_changingScene) return;
+
+        // PARA CONTINUAR A CRÉDITOS (Teclado, Clic o Toque en pantalla móvil)
+        if (Input.GetKeyDown(KeyCode.KeypadEnter) ||
+           Input.GetKeyDown(KeyCode.Return) ||
+           Input.GetKeyDown(KeyCode.Mouse0))
+        {
+            GoToCredits();
+        }
+
+        // REINICIAR
+        if (Input.GetKeyDown(KeyCode.Mouse1) ||
+           Input.GetKeyDown(KeyCode.Keypad0))
+        {
+            _changingScene = true;
+            SceneLoader.Instance.LoadScene("PtsFinal");
+        }
+
+        // CIERRA LA APLICACION
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            Application.Quit();
+        }
+
+        TiempEspReiniciar -= Time.deltaTime;
+        if (TiempEspReiniciar <= 0)
+        {
+            GoToCredits();
+        }
+
+        // ... (mantén intacto el resto de la lógica de TempoParpadeo y ActivadoAnims)
+
+
+
+
+        if (ActivadoAnims)
 		{
 			TempoParpadeo += Time.deltaTime;
 			
@@ -247,4 +246,11 @@ public class MngPts : MonoBehaviour
 		ActivadoAnims = false;
 		Tempo = -100;
 	}
+
+    public void GoToCredits()
+    {
+        if (_changingScene) return;
+        _changingScene = true;
+        SceneLoader.Instance.LoadScene("credits");
+    }
 }

@@ -17,5 +17,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/ESCENAS/mainMenu.unity
     guid: 2fd35421e764a0f4980c3d2405ebbe19
+  - enabled: 1
+    path: Assets/ESCENAS/credits.unity
+    guid: 2c6a05f0ecff350408de40fa66609c9a
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

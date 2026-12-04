@@ -6,7 +6,6 @@ public class MainMenu : MonoBehaviour
     [SerializeField] Canvas mainCanvas;
     [SerializeField] Canvas modeCanvas;
     [SerializeField] Canvas difficultyCanvas;
-    [SerializeField] Canvas creditsCanvas;
 
     [SerializeField] Button exitButton;
 
@@ -38,6 +37,5 @@ public class MainMenu : MonoBehaviour
     public void SetMain(bool value) {  mainCanvas.gameObject.SetActive(value); }
     public void SetMode(bool value) {  modeCanvas.gameObject.SetActive(value); }
     public void SetDifficulty(bool value) {  difficultyCanvas.gameObject.SetActive(value); }
-    public void SetCredits(bool value) {  creditsCanvas.gameObject.SetActive(value); }
     public void ExitApp() { Application.Quit(); }
 }
