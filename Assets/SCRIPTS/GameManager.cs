@@ -93,6 +93,14 @@ public class GameManager : MonoBehaviour
 
             if (Player2 != null)
             {
+                Visualizacion vis2 = Player2.GetComponent<Visualizacion>();
+                if (vis2 != null)
+                {
+                    if (vis2.CamCalibracion != null) vis2.CamCalibracion.gameObject.SetActive(false);
+                    if (vis2.CamConduccion != null) vis2.CamConduccion.gameObject.SetActive(false);
+                    if (vis2.CamDescarga != null) vis2.CamDescarga.gameObject.SetActive(false);
+                }
+
                 if (Player2.ContrDesc != null)
                     Player2.ContrDesc.gameObject.SetActive(false);
 

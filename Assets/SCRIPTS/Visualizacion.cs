@@ -92,15 +92,19 @@ public class Visualizacion : MonoBehaviour
 	
 	
 	Rect R;
-	
-	//------------------------------------------------------------------//
-	
-	// Use this for initialization
-	void Start () 
+
+    //------------------------------------------------------------------//
+
+    // Use this for initialization
+    void Awake()
+    {
+        Direccion = GetComponent<ControlDireccion>();
+        Pj = GetComponent<Player>();
+    }
+
+    void Start () 
 	{
 		TempoIntTuto = Intervalo;
-		Direccion = GetComponent<ControlDireccion>();
-		Pj = GetComponent<Player>();
 	}
 	
 	// Update is called once per frame
@@ -180,47 +184,33 @@ public class Visualizacion : MonoBehaviour
 		CamConduccion.enabled = false;
 		CamDescarga.enabled = true;
 	}
-	
-	//---------//
-	
-	public void SetLado(Lado lado)
-	{
-		LadoAct = lado;
 
-		Rect r = new Rect();
-		r.width = CamConduccion.rect.width;
-		r.height = CamConduccion.rect.height;
-		r.y = CamConduccion.rect.y;
-		
-		if (!DatosPartida.isMultiplayer)
-		{
-			r.x = 0f;
-			r.width = 1f;
-		}
-		else
-		{
-			r.width = 0.5f;
-			r.x = lado == Lado.Der ? 0.5f : 0f;
-		}
-		
-		CamCalibracion.rect = r;
-		CamConduccion.rect = r;
-		CamDescarga.rect = r;
+    //---------//
 
-		if (Techo != null)
-		{
-			if(LadoAct == Visualizacion.Lado.Izq)
-			{
-				Techo.GetComponent<Renderer>().material.mainTexture = TextNum1;
-			}
-			else
-			{
-				Techo.GetComponent<Renderer>().material.mainTexture = TextNum2;
-			}
-		}
-	}
-	
-	void SetBonus()
+    public void SetLado(Lado lado)
+    {
+        LadoAct = lado;
+
+        Rect r = new Rect(0f, 0f, 1f, 1f);
+
+        if (DatosPartida.isMultiplayer)
+        {
+            r.width = 0.5f;
+            r.x = (lado == Lado.Der) ? 0.5f : 0f;
+        }
+
+        if (CamCalibracion != null) CamCalibracion.rect = r;
+        if (CamConduccion != null) CamConduccion.rect = r;
+        if (CamDescarga != null) CamDescarga.rect = r;
+
+        if (Techo != null)
+        {
+            Techo.GetComponent<Renderer>().material.mainTexture =
+                (LadoAct == Lado.Izq) ? TextNum1 : TextNum2;
+        }
+    }
+
+    void SetBonus()
 	{
 		if(Pj.ContrDesc.PEnMov != null)
 		{

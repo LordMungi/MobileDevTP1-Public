@@ -1,9 +1,8 @@
-using UnityEngine;
-using System.Collections;
+using System;
 
 public class DatosPartida 
 {
-	public enum Difficulty { Easy, Normal, Hard };
+    [Serializable] public enum Difficulty { Easy, Normal, Hard };
 
 	public static float TiempoDeJuego;
 	public enum Lados{Izq, Der}
