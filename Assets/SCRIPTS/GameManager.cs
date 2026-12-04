@@ -155,14 +155,14 @@ public class GameManager : MonoBehaviour
                     }
                 }
 
-                if (PlayerInfo1.PJ == null && Input.GetKeyDown(KeyCode.W))
+                if (PlayerInfo1.PJ == null && (Input.GetKeyDown(KeyCode.W) || TouchInput(true)))
                 {
                     PlayerInfo1 = new PlayerInfo(0, Player1);
                     PlayerInfo1.LadoAct = Visualizacion.Lado.Izq;
                     SetPosicion(PlayerInfo1);
                 }
 
-                if (DatosPartida.isMultiplayer && PlayerInfo2.PJ == null && Input.GetKeyDown(KeyCode.UpArrow))
+                if (DatosPartida.isMultiplayer && PlayerInfo2.PJ == null && (Input.GetKeyDown(KeyCode.UpArrow) || TouchInput(false)))
                 {
                     PlayerInfo2 = new PlayerInfo(1, Player2);
                     PlayerInfo2.LadoAct = Visualizacion.Lado.Der;
@@ -590,8 +590,15 @@ public class GameManager : MonoBehaviour
                 CambiarACarrera();//CambiarATutorial();
     }
 
-
-
+    private bool TouchInput(bool izquierda)
+    {
+        if (Input.GetMouseButtonDown(0))
+        {
+            if (!DatosPartida.isMultiplayer) return true;
+            return izquierda ? (Input.mousePosition.x < Screen.width * 0.5f) : (Input.mousePosition.x >= Screen.width * 0.5f);
+        }
+        return false;
+    }
 
     [System.Serializable]
     public class PlayerInfo
