@@ -2,13 +2,9 @@ using UnityEngine;
 
 public class MainMenu : MonoBehaviour
 {
-    void Start()
+    public void LoadScene(string sceneName)
     {
-        
+        SceneLoader.Instance.LoadScene(sceneName);
     }
 
-    void Update()
-    {
-        
-    }
 }
