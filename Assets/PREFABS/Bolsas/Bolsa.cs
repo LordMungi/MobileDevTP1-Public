@@ -1,7 +1,9 @@
-using UnityEngine;
+using System;
 using System.Collections;
+using TMPro;
+using UnityEngine;
 
-public class Bolsa : MonoBehaviour
+public class Bolsa : MonoBehaviour, IResettable
 {
 	public Pallet.Valores Monto;
 	//public int IdPlayer = 0;
@@ -12,9 +14,46 @@ public class Bolsa : MonoBehaviour
 	bool Desapareciendo;
 	public GameObject Particulas;
 	public float TiempParts = 2.5f;
+    private float _tiempPartsOrig;
 
-	// Use this for initialization
-	void Start () 
+    public Action<Bolsa> OnCollection;
+    // Use this for initialization
+    private void Awake()
+    {
+        _tiempPartsOrig = TiempParts;
+    }
+
+    public void Assign(params object[] parameters)
+    {
+        if (parameters.Length >= 2)
+        {
+            transform.SetPositionAndRotation((Vector3)parameters[0], (Quaternion)parameters[1]);
+        }
+        Desapareciendo = false;
+        TiempParts = _tiempPartsOrig;
+        GetComponent<Renderer>().enabled = true;
+        GetComponent<Collider>().enabled = true;
+        if (Particulas != null)
+            Particulas.SetActive(false);
+
+        gameObject.SetActive(true);
+    }
+
+    public void Reset()
+    {
+        Desapareciendo = false;
+        TiempParts = _tiempPartsOrig;
+        Pj = null;
+		OnCollection = null;
+        if (Particulas != null)
+        {
+            Particulas.GetComponent<ParticleSystem>().Stop();
+            Particulas.SetActive(false);
+        }
+        gameObject.SetActive(false);
+    }
+
+    void Start () 
 	{
 		Monto = Pallet.Valores.Valor2;
 		
@@ -27,7 +66,6 @@ public class Bolsa : MonoBehaviour
 	// Update is called once per frame
 	void Update ()
 	{
-		
 		if(Desapareciendo)
 		{
 			TiempParts -= Time.deltaTime;
@@ -37,7 +75,11 @@ public class Bolsa : MonoBehaviour
 				GetComponent<Collider>().enabled = true;
 				
 				Particulas.GetComponent<ParticleSystem>().Stop();
-				gameObject.SetActive(false);
+
+				if (OnCollection != null)
+					OnCollection.Invoke(this);
+				else
+					gameObject.SetActive(false);
 			}
 		}
 		
@@ -58,6 +100,9 @@ public class Bolsa : MonoBehaviour
 	
 	public void Desaparecer()
 	{
+		if (Particulas != null)
+			Particulas.SetActive(true);
+
 		Particulas.GetComponent<ParticleSystem>().Play();
 		Desapareciendo = true;
 		
