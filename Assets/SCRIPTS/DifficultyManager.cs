@@ -23,7 +23,7 @@ public class DifficultyManager : MonoBehaviour
                     bolsaManager.FilterByDifficulty(0.75f);
                     break;
                 case DatosPartida.Difficulty.Hard:
-                    bolsaManager.FilterByDifficulty(0);
+                    bolsaManager.FilterByDifficulty(0.5f);
                     break;
             }
         }
