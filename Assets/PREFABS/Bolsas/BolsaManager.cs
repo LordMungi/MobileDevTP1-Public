@@ -11,7 +11,7 @@ public class BolsaManager : MonoBehaviour
 
     private ConcurrentPool _pool = new ConcurrentPool();
 
-    public Bolsa _bagPrefab;
+    private Bolsa _bagPrefab;
 
     private class BagSpot
     {
@@ -21,6 +21,11 @@ public class BolsaManager : MonoBehaviour
     }
 
     private List<BagSpot> _spots = new List<BagSpot>();
+
+    private void Awake()
+    {
+        _bagPrefab = Resources.Load<Bolsa>("Bolsa Dinero");
+    }
 
     private void Start()
     {
@@ -93,5 +98,22 @@ public class BolsaManager : MonoBehaviour
 
         bool atrasP2 = Vector3.Dot(p2.forward, posBolsa - p2.position) < -disableDistance;
         return atrasP1 && atrasP2;
+    }
+
+    private void OnDestroy()
+    {
+        foreach (BagSpot spot in _spots)
+        {
+            if (spot.bag != null)
+            {
+                Destroy(spot.bag.gameObject);
+                spot.bag = null;
+            }
+        }
+        _spots.Clear();
+        _pool = null;
+
+        Resources.UnloadAsset(_bagPrefab);
+        _bagPrefab = null;
     }
 }
