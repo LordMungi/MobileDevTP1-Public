@@ -25,10 +25,7 @@ public class BolsaManager : MonoBehaviour
     private void Awake()
     {
         _bagPrefab = Resources.Load<Bolsa>("Bolsa Dinero");
-    }
 
-    private void Start()
-    {
         foreach (Transform t in spots)
         {
             _spots.Add(new BagSpot
@@ -115,5 +112,16 @@ public class BolsaManager : MonoBehaviour
 
         Resources.UnloadUnusedAssets();
         _bagPrefab = null;
+    }
+
+    public void FilterByDifficulty(float percent)
+    {
+        int cantidadFinal = Mathf.Max(1, Mathf.RoundToInt(_spots.Count * percent));
+
+        while (_spots.Count > cantidadFinal)
+        {
+            int randomIndex = Random.Range(0, _spots.Count);
+            _spots.RemoveAt(randomIndex);
+        }
     }
 }
