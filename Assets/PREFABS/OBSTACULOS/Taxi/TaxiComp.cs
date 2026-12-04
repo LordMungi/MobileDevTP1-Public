@@ -184,15 +184,17 @@ public class TaxiComp : MonoBehaviour
 		transform.position = PosIni;
 		transform.localEulerAngles = RotIni;
 	}
-	
-	bool Medicion()
-	{
-		float dist1 = (GameManager.Instancia.Player1.transform.position - PosIni).magnitude;
-		float dist2 = (GameManager.Instancia.Player2.transform.position - PosIni).magnitude;
-		
-		if(dist1 > 4 && dist2 > 4)
-			return true;
-		else
-			return false;
-	}
+
+    bool Medicion()
+    {
+        float dist1 = (GameManager.Instancia.Player1.transform.position - PosIni).magnitude;
+        float dist2 = 999f;
+
+        if (GameManager.Instancia.Player2 != null && GameManager.Instancia.Player2.gameObject.activeInHierarchy)
+        {
+            dist2 = (GameManager.Instancia.Player2.transform.position - PosIni).magnitude;
+        }
+
+        return dist1 > 4 && dist2 > 4;
+    }
 }

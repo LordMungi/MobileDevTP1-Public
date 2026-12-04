@@ -8,6 +8,8 @@ public class SceneLoader : MonoBehaviour
     private SceneLoader() { }
     private static SceneLoader _instance;
 
+    private bool _isLoading = false;
+
     public static SceneLoader Instance
     {
         get
@@ -27,16 +29,26 @@ public class SceneLoader : MonoBehaviour
 
     public async void LoadScene(string scene)
     {
-        Scene activeScene = SceneManager.GetActiveScene();
-        bool shouldLoad = false;
+        if (_isLoading) return;
+        _isLoading = true;
 
-        await Load("Loading");
-        await Unload(activeScene.name);
-        Awaitable loadScene = Load(scene, canActivate : () => shouldLoad);
-        await Awaitable.WaitForSecondsAsync(3f);
-        shouldLoad = true;
-        await loadScene;
-        await Unload("Loading");
+        try
+        {
+            Scene activeScene = SceneManager.GetActiveScene();
+            bool shouldLoad = false;
+
+            await Load("Loading");
+            await Unload(activeScene.name);
+            Awaitable loadScene = Load(scene, canActivate: () => shouldLoad);
+            await Awaitable.WaitForSecondsAsync(3f);
+            shouldLoad = true;
+            await loadScene;
+            await Unload("Loading");
+        }
+        finally
+        {
+            _isLoading = false;
+        }
     }
 
     private async Awaitable Load(string scene, Func<bool> canActivate = null)

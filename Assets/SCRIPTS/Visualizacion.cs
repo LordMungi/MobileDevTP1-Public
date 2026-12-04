@@ -186,35 +186,37 @@ public class Visualizacion : MonoBehaviour
 	public void SetLado(Lado lado)
 	{
 		LadoAct = lado;
-		
+
 		Rect r = new Rect();
 		r.width = CamConduccion.rect.width;
 		r.height = CamConduccion.rect.height;
 		r.y = CamConduccion.rect.y;
 		
-		switch (lado)
+		if (!DatosPartida.isMultiplayer)
 		{
-		case Lado.Der:
-			r.x = 0.5f;
-			break;
-			
-			
-		case Lado.Izq:
-			r.x = 0;
-			break;
+			r.x = 0f;
+			r.width = 1f;
+		}
+		else
+		{
+			r.width = 0.5f;
+			r.x = lado == Lado.Der ? 0.5f : 0f;
 		}
 		
 		CamCalibracion.rect = r;
 		CamConduccion.rect = r;
 		CamDescarga.rect = r;
-		
-		if(LadoAct == Visualizacion.Lado.Izq)
+
+		if (Techo != null)
 		{
-			Techo.GetComponent<Renderer>().material.mainTexture = TextNum1;
-		}
-		else
-		{
-			Techo.GetComponent<Renderer>().material.mainTexture = TextNum2;
+			if(LadoAct == Visualizacion.Lado.Izq)
+			{
+				Techo.GetComponent<Renderer>().material.mainTexture = TextNum1;
+			}
+			else
+			{
+				Techo.GetComponent<Renderer>().material.mainTexture = TextNum2;
+			}
 		}
 	}
 	
