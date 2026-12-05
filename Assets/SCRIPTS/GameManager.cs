@@ -1,5 +1,6 @@
-using UnityEngine;
+using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
@@ -8,6 +9,8 @@ public class GameManager : MonoBehaviour
     public static GameManager Instancia;
 
     public float TiempoDeJuego = 60;
+
+    public event Action<float> OnTimeChanged;
 
     public enum EstadoJuego { Calibrando, Jugando, Finalizado }
     public EstadoJuego EstAct = EstadoJuego.Calibrando;
@@ -201,37 +204,38 @@ public class GameManager : MonoBehaviour
                 DistanciaRecorrida += (Player1.transform.position - PosCamionesCarrera[0]).magnitude;
                 */
 
-                if (ConteoRegresivo)
-                {
-                    //se asegura de que los vehiculos se queden inmobiles
-                    //Player1.rigidbody.velocity = Vector3.zero;
-                    //Player2.rigidbody.velocity = Vector3.zero;
+                //if (ConteoRegresivo)
+                //{
+                //    //se asegura de que los vehiculos se queden inmobiles
+                //    //Player1.rigidbody.velocity = Vector3.zero;
+                //    //Player2.rigidbody.velocity = Vector3.zero;
 
-                    ConteoParaInicion -= T.GetDT();
-                    if (ConteoParaInicion < 0)
-                    {
-                        EmpezarCarrera();
-                        ConteoRegresivo = false;
-                    }
-                }
-                else
+                //    ConteoParaInicion -= T.GetDT();
+                //    OnTimeChanged?.Invoke(Mathf.Max(0f, ConteoParaInicion));
+
+                //    if (ConteoParaInicion < 0)
+                //    {
+                //        EmpezarCarrera();
+                //        ConteoRegresivo = false;
+                //    }
+                //}
+
+                //baja el tiempo del juego
+                TiempoDeJuego -= T.GetDT();
+                OnTimeChanged?.Invoke(Mathf.Max(0f, TiempoDeJuego));
+                if (TiempoDeJuego <= 0)
                 {
-                    //baja el tiempo del juego
-                    TiempoDeJuego -= T.GetDT();
-                    if (TiempoDeJuego <= 0)
-                    {
-                        //termina el juego
-                    }
-                    /*
-                    //otro tamaño
-                    if(!SeteadoNuevaFontSize && TiempoDeJuego <= 5)
-                    {
-                        SeteadoNuevaFontSize = true;
-                        GS_TiempoGUI.box.fontSize = TamNuevoFont;
-                        GS_TiempoGUI.box.normal.textColor = Color.red;
-                    }
-                    */
+                    //termina el juego
                 }
+                /*
+                //otro tamaño
+                if(!SeteadoNuevaFontSize && TiempoDeJuego <= 5)
+                {
+                    SeteadoNuevaFontSize = true;
+                    GS_TiempoGUI.box.fontSize = TamNuevoFont;
+                    GS_TiempoGUI.box.normal.textColor = Color.red;
+                }
+                */
 
                 break;
 
