@@ -4,7 +4,7 @@ using System.Collections;
 public class ControlDireccion : MonoBehaviour 
 {
 	public enum TipoInput {Mouse, Kinect, AWSD, Arrows, Touch}
-	public TipoInput InputAct = ControlDireccion.TipoInput.Touch;
+	public TipoInput InputAct;
 
 	[SerializeField] private VirtualJoystick joystick;
 
@@ -20,23 +20,28 @@ public class ControlDireccion : MonoBehaviour
 	Sentido DirAct;
 	
 	public bool Habilitado = true;
-	//float Diferencia;
-		
-	//---------------------------------------------------------//
-	
-	// Use this for initialization
-	void Start () 
-	{
+    //float Diferencia;
+
+    //---------------------------------------------------------//
+
+    // Use this for initialization
+    private void Awake()
+    {
 #if UNITY_ANDROID
         InputAct = TipoInput.Touch;
 #else
         joystick.gameObject.SetActive(false);
-#endif
 
+        Player pj = GetComponent<Player>();
+        if (pj != null && pj.IdPlayer == 1)
+            InputAct = TipoInput.Arrows;
+        else
+            InputAct = TipoInput.AWSD;
+#endif
     }
-	
-	// Update is called once per frame
-	void Update () 
+
+    // Update is called once per frame
+    void Update () 
 	{
         switch (InputAct)
         {

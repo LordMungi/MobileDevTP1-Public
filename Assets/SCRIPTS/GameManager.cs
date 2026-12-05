@@ -547,14 +547,18 @@ public class GameManager : MonoBehaviour
         Player1.GetComponent<Frenado>().RestaurarVel();
         if (DatosPartida.isMultiplayer)
             Player2.GetComponent<Frenado>().RestaurarVel();
-        //cancela la direccion
-        Player1.GetComponent<ControlDireccion>().Habilitado = false;
+
+        Player1.GetComponent<ControlDireccion>().Habilitado = true;
         if (DatosPartida.isMultiplayer)
-            Player2.GetComponent<ControlDireccion>().Habilitado = false;
-        //les de direccion
+            Player2.GetComponent<ControlDireccion>().Habilitado = true;
+
+        //les da direccion
         Player1.transform.forward = Vector3.forward;
         if (DatosPartida.isMultiplayer)
             Player2.transform.forward = Vector3.forward;
+
+        EstAct = GameManager.EstadoJuego.Jugando;
+
 
         EstAct = GameManager.EstadoJuego.Jugando;
     }
