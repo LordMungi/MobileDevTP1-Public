@@ -1,5 +1,6 @@
-using UnityEngine;
+using System;
 using System.Collections;
+using UnityEngine;
 
 public class ControladorDeDescarga : MonoBehaviour
 {
@@ -35,6 +36,8 @@ public class ControladorDeDescarga : MonoBehaviour
     public float Bonus = 0;
     float TempoBonus;
 
+    public event Action<bool> OnMovingPalletChanged;
+    public event Action<float, float> OnBonusUpdate;
 
     public AnimMngDesc ObjAnimado;
 
@@ -70,6 +73,7 @@ public class ControladorDeDescarga : MonoBehaviour
             {
                 Bonus = 0;
             }
+            OnBonusUpdate?.Invoke(Bonus, (float)Pallet.Valores.Valor2);
         }
 
 
@@ -132,21 +136,22 @@ public class ControladorDeDescarga : MonoBehaviour
         switch (DatosPartida.difficulty)
         {
             case DatosPartida.Difficulty.Easy:
-                TempoBonus = 1.5f;
+                TempoBonus = 1.5f * p.Tiempo;
                 break;
             case DatosPartida.Difficulty.Normal:
-                TempoBonus = 1.0f;
+                TempoBonus = 1.0f * p.Tiempo;
                 break;
             case DatosPartida.Difficulty.Hard:
-                TempoBonus = 0.6f;
+                TempoBonus = 0.6f * p.Tiempo;
                 break;
             default:
-                TempoBonus = 1.0f;
+                TempoBonus = 1.0f * p.Tiempo;
                 break;
         }
 
         Pj.SacarBolasa();
         //inicia el contador de tiempo para el bonus
+        OnMovingPalletChanged?.Invoke(true);
     }
 
     //cuando llega a la cinta
@@ -168,6 +173,7 @@ public class ControladorDeDescarga : MonoBehaviour
         {
             Est2.EncenderAnim();
         }
+        OnMovingPalletChanged?.Invoke(false);
     }
 
     public void FinDelJuego()

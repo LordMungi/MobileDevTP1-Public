@@ -7,6 +7,7 @@ public class Player : MonoBehaviour
     public event Action<int> OnMoneyChanged;
     public event Action<int> OnBagsChanged;
     public event Action<Estados> OnStateChanged;
+    public event Action<ControladorDeDescarga> OnContrDescAssigned;
 
     private int _dinero = 0;
     public int Dinero
@@ -99,6 +100,7 @@ public class Player : MonoBehaviour
     public void SetContrDesc(ControladorDeDescarga contr)
     {
         ContrDesc = contr;
+        OnContrDescAssigned?.Invoke(ContrDesc);
     }
 
     public ControladorDeDescarga GetContr()
@@ -135,17 +137,18 @@ public class Player : MonoBehaviour
         OnStateChanged?.Invoke(EstAct);
     }
 
-    public void SacarBolasa()
+public void SacarBolasa()
     {
         for (int i = 0; i < Bolasas.Length; i++)
         {
             if (Bolasas[i] != null)
             {
                 Bolasas[i] = null;
+                CantBolsAct = Mathf.Max(0, CantBolsAct - 1);
+                OnBagsChanged?.Invoke(CantBolsAct);
                 return;
             }
         }
-        OnBagsChanged?.Invoke(CantBolsAct);
     }
 
 

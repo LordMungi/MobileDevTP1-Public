@@ -4,10 +4,9 @@ using UnityEngine.UI;
 
 public class PlayerHUD : MonoBehaviour
 {
-    [Header("Sujeto Observado")]
     [SerializeField] private Player player;
 
-    [Header("Elementos UI")]
+    [Header("UI Elements")]
     [SerializeField] private Text moneyText;
     [SerializeField] private Image inventoryIcon;
     [SerializeField] private Sprite[] inventorySprites;
@@ -16,7 +15,14 @@ public class PlayerHUD : MonoBehaviour
 
     [SerializeField] private float blinkInterval = 0.25f;
 
+    [Header("Bonus")]
+    [SerializeField] private GameObject bonusCanvas;
+    [SerializeField] private Image bonusFillbar; 
+    [SerializeField] private Text bonusText;
+
     private CancellationTokenSource _blinkCT;
+
+    private ControladorDeDescarga _subscribedContrDecc;
 
     private void OnEnable()
     {
@@ -24,6 +30,13 @@ public class PlayerHUD : MonoBehaviour
         player.OnMoneyChanged += UpdateMoney;
         player.OnBagsChanged += UpdateInventory;
         player.OnStateChanged += UpdateState;
+        player.OnContrDescAssigned += SuscribirContrDesc;
+
+        if (player.ContrDesc != null)
+            SuscribirContrDesc(player.ContrDesc);
+
+        if (bonusCanvas != null)
+            bonusCanvas.SetActive(false);
     }
 
     private void OnDisable()
@@ -32,6 +45,31 @@ public class PlayerHUD : MonoBehaviour
         player.OnMoneyChanged -= UpdateMoney;
         player.OnBagsChanged -= UpdateInventory;
         player.OnStateChanged -= UpdateState;
+        player.OnContrDescAssigned -= SuscribirContrDesc;
+
+        if (_subscribedContrDecc != null)
+        {
+            _subscribedContrDecc.OnMovingPalletChanged -= ShowBonusPanel;
+            _subscribedContrDecc.OnBonusUpdate -= UpdateBonusBar;
+            _subscribedContrDecc = null;
+        }
+
+        StopBlink();
+    }
+
+    private void SuscribirContrDesc(ControladorDeDescarga contr)
+    {
+        if (contr == null || _subscribedContrDecc == contr) return;
+
+        if (_subscribedContrDecc != null)
+        {
+            _subscribedContrDecc.OnMovingPalletChanged -= ShowBonusPanel;
+            _subscribedContrDecc.OnBonusUpdate -= UpdateBonusBar;
+        }
+
+        _subscribedContrDecc = contr;
+        _subscribedContrDecc.OnMovingPalletChanged += ShowBonusPanel;
+        _subscribedContrDecc.OnBonusUpdate += UpdateBonusBar;
     }
 
     private void UpdateMoney(int dinero)
@@ -87,5 +125,20 @@ public class PlayerHUD : MonoBehaviour
             _blinkCT.Dispose();
             _blinkCT = null;
         }
+    }
+
+    private void ShowBonusPanel(bool activo)
+    {
+        if (bonusCanvas != null)
+            bonusCanvas.SetActive(activo);
+    }
+
+    private void UpdateBonusBar(float bonusActual, float bonusMaximo)
+    {
+        if (bonusFillbar != null && bonusMaximo > 0f)
+            bonusFillbar.fillAmount = Mathf.Clamp01(bonusActual / bonusMaximo);
+
+        if (bonusText != null)
+            bonusText.text = "$" + bonusActual.ToString("0");
     }
 }

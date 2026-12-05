@@ -134,7 +134,7 @@ public class Visualizacion : MonoBehaviour
 			//inventario
 			//SetInv3();
 			//el bonus
-			SetBonus();
+			//SetBonus();
 			//contador de dinero
 			//SetDinero();			
 			break;
@@ -210,46 +210,46 @@ public class Visualizacion : MonoBehaviour
         }
     }
 
-    void SetBonus()
-	{
-		if(Pj.ContrDesc.PEnMov != null)
-		{
-			//el fondo
-			GUI.skin = GS_FondoFondoBonusColor;
+ //   void SetBonus()
+	//{
+	//	if(Pj.ContrDesc.PEnMov != null)
+	//	{
+	//		//el fondo
+	//		GUI.skin = GS_FondoFondoBonusColor;
 			
-			R.width = ColorFondoFondoEsc.x *Screen.width /100;
-			R.height = ColorFondoFondoEsc.y *Screen.height /100;
-			R.x = ColorFondoFondoPos.x *Screen.width /100;
-			R.y = ColorFondoFondoPos.y *Screen.height /100;
-			if(LadoAct == Visualizacion.Lado.Der)
-				R.x += (Screen.width)/2;			
-			GUI.Box(R, "");
-			
-			
-			//el fondo
-			GUI.skin = GS_FondoBonusColor;
-			
-			R.width = ColorFondoEsc.x *Screen.width /100;
-			R.height = (ColorFondoEsc.y *Screen.height /100) * (Pj.ContrDesc.Bonus / (int)Pallet.Valores.Valor2);
-			R.x = ColorFondoPos.x *Screen.width /100;
-			R.y = (ColorFondoPos.y *Screen.height /100) - R.height;
-			if(LadoAct == Visualizacion.Lado.Der)
-				R.x += (Screen.width)/2;			
-			GUI.Box(R, "");
+	//		R.width = ColorFondoFondoEsc.x *Screen.width /100;
+	//		R.height = ColorFondoFondoEsc.y *Screen.height /100;
+	//		R.x = ColorFondoFondoPos.x *Screen.width /100;
+	//		R.y = ColorFondoFondoPos.y *Screen.height /100;
+	//		if(LadoAct == Visualizacion.Lado.Der)
+	//			R.x += (Screen.width)/2;			
+	//		GUI.Box(R, "");
 			
 			
-			//la bolsa
-			GUI.skin = GS_Bonus;
+	//		//el fondo
+	//		GUI.skin = GS_FondoBonusColor;
+			
+	//		R.width = ColorFondoEsc.x *Screen.width /100;
+	//		R.height = (ColorFondoEsc.y *Screen.height /100) * (Pj.ContrDesc.Bonus / (int)Pallet.Valores.Valor2);
+	//		R.x = ColorFondoPos.x *Screen.width /100;
+	//		R.y = (ColorFondoPos.y *Screen.height /100) - R.height;
+	//		if(LadoAct == Visualizacion.Lado.Der)
+	//			R.x += (Screen.width)/2;			
+	//		GUI.Box(R, "");
+			
+			
+	//		//la bolsa
+	//		GUI.skin = GS_Bonus;
 		
-			R.width = BonusEsc.x *Screen.width /100;
-			R.height = R.width /2;
-			R.x = BonusPos.x *Screen.width /100;
-			R.y = BonusPos.y *Screen.height /100;
-			if(LadoAct == Visualizacion.Lado.Der)
-				R.x += (Screen.width)/2;
-			GUI.Box(R, "     $" + Pj.ContrDesc.Bonus.ToString("0"));
-		}
-	}
+	//		R.width = BonusEsc.x *Screen.width /100;
+	//		R.height = R.width /2;
+	//		R.x = BonusPos.x *Screen.width /100;
+	//		R.y = BonusPos.y *Screen.height /100;
+	//		if(LadoAct == Visualizacion.Lado.Der)
+	//			R.x += (Screen.width)/2;
+	//		GUI.Box(R, "     $" + Pj.ContrDesc.Bonus.ToString("0"));
+	//	}
+	//}
 	
 	//void SetDinero()
 	//{
