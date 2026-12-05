@@ -10,7 +10,6 @@ public class PlayerHUD : MonoBehaviour
     [SerializeField] private Text moneyText;
     [SerializeField] private Image inventoryIcon;
     [SerializeField] private Sprite[] inventorySprites;
-    [SerializeField] private GameObject instructionsCanvas;
     [SerializeField] private GameObject stickCanvas;
 
     [SerializeField] private float blinkInterval = 0.25f;
@@ -98,8 +97,6 @@ public class PlayerHUD : MonoBehaviour
         moneyText.gameObject.SetActive(inCarreraOrDescarga);
         inventoryIcon.gameObject.SetActive(inCarreraOrDescarga);
         stickCanvas.gameObject.SetActive(inCarreraOrDescarga);
-
-        instructionsCanvas.SetActive(estado != Player.Estados.EnConduccion);
     }
 
     private async Awaitable FullInventoryBlink(CancellationToken token)
